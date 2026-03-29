@@ -1,0 +1,149 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    background-size: 200% 200%;
+    animation: gradientBG 10s ease infinite;
+    overflow: hidden; /* لمنع ظهور شريط التمرير */
+    position: relative; /* ضروري لوضع الخلفية */
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- خلفية القلوب المتحركة --- */
+.heart-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* يجب أن تكون خلف البطاقة */
+    pointer-events: none; /* لضمان أن القلوب لا تتداخل مع الضغط على الأزرار */
+}
+
+.floating-heart {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.5); /* قلوب بيضاء شبه شفافة */
+    font-size: 20px;
+    animation: float 10s linear infinite; /* حركة افتراضية */
+    opacity: 0;
+}
+
+/* تعريف حركات القلوب */
+@keyframes float {
+    0% {
+        transform: translateY(110vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-10vh) translateX(20px) rotate(360deg);
+        opacity: 0;
+    }
+}
+/* --- نهاية خلفية القلوب --- */
+
+.container {
+    width: 90%;
+    max-width: 400px;
+    z-index: 10; /* يجب أن تكون فوق الخلفية */
+    position: relative;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.3); 
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(255, 105, 180, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.emoji {
+    font-size: 80px;
+    margin-bottom: 20px;
+    transition: transform 0.3s;
+}
+
+.question-container {
+    min-height: 80px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    color: #d63384;
+    font-size: 24px; 
+    word-wrap: break-word; 
+    line-height: 1.3; 
+}
+
+.buttons-row {
+    display: flex;
+    flex-direction: row; 
+    justify-content: center; 
+    align-items: center;
+    gap: 15px; 
+    flex-wrap: wrap;
+}
+
+button {
+    cursor: pointer;
+    border-radius: 50px;
+    font-weight: bold;
+    border: none;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#btn-ah {
+    background-color: #ff3385;
+    color: white;
+    font-size: 18px;
+    padding: 12px 30px;
+    box-shadow: 0 4px 15px rgba(255, 51, 133, 0.4);
+    min-width: 80px;
+    z-index: 11;
+}
+
+#btn-la {
+    background-color: white;
+    color: #ff3385;
+    font-size: 18px;
+    padding: 12px 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* القلوب التي تظهر عند الموافقة (تبقى كما هي في الأعلى) */
+.heart-particle {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+    animation: floatUp 4s linear forwards;
+    z-index: 12;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh) scale(0); opacity: 1; }
+    to { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
